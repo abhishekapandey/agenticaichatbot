@@ -29,6 +29,7 @@ class ChatbotWithToolNode:
         def chatbot_node(state:State):
             """
             Chabot logic for processing the input state and returning a response.
+            Use tool only if needed othrwise answer with LLM
             """
             return {"messages": [llm_with_tools.invoke(state["messages"])]}
         
